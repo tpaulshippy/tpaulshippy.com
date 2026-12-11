@@ -1,7 +1,9 @@
 /* shadcn-style design tokens + components (static site, no build step) */
 :root {
   color-scheme: light dark;
-  --background: 0 0% 100%;
+  /* Light layering mirrors dark (page = inner tiles != outer card):
+     slate-100 page/tiles, white cards, slate-200 hover/chip layer. */
+  --background: 210 40% 96.1%;
   --foreground: 222.2 84% 4.9%;
   --card: 0 0% 100%;
   --card-foreground: 222.2 84% 4.9%;
@@ -9,11 +11,11 @@
   --popover-foreground: 222.2 84% 4.9%;
   --primary: 222.2 47.4% 11.2%;
   --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;
+  --secondary: 214.3 31.8% 91.4%;
   --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;
+  --muted: 214.3 31.8% 91.4%;
   --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;
+  --accent: 214.3 31.8% 91.4%;
   --accent-foreground: 222.2 47.4% 11.2%;
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
@@ -311,3 +313,10 @@ svg.lucide { height: 1rem; width: 1rem; flex-shrink: 0; }
 .app-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; padding-top: 0.25rem; }
 .app-actions .btn { white-space: normal; height: auto; min-height: 2rem; text-align: left; }
 .repo-head .badge { flex-shrink: 0; white-space: nowrap; margin-top: 0.25rem; }
+
+/* Light tiles sit on white cards, so the shared 50%-accent hover above
+   would blend away (50% slate-200 over white ≈ the slate-100 tile).
+   Use solid accent in light only; dark-mode hover is unchanged. */
+@media (prefers-color-scheme: light) {
+  .repo-card:hover, .app-card:hover { background: hsl(var(--accent)); }
+}
