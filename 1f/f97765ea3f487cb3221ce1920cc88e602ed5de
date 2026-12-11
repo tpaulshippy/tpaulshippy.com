@@ -1,0 +1,16 @@
+index.html
+  h_6bbd00fe0a456a 12,100,114
+style.css
+  h_6bbd00fe0a456a 308
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1ff97765ea3f487cb3221ce1920cc88e602ed5de",
+  "prompts": {},
+  "humans": {
+    "h_6bbd00fe0a456a": {
+      "author": "Paul Shippy <pshippy@gmail.com>"
+    }
+  }
+}
