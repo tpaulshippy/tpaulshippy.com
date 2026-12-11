@@ -21,6 +21,14 @@ const UPLOADS_SRC = join(ROOT, "blog-src", "uploads");
 const OUT = join(ROOT, "blog");
 const BLOG_HOME = "https://blog.tpaulshippy.com";
 
+// Generated pages must load the same cache-busted stylesheet as the
+// homepage. Deriving ?v=N from index.html keeps the template from
+// silently drifting onto a stale cached style.css (which made the
+// writings/blog pages miss homepage style fixes).
+const cssVersionMatch = readFileSync(join(ROOT, "index.html"), "utf8").match(/style\.css\?v=(\d+)/);
+if (!cssVersionMatch) throw new Error("style.css?v=N not found in index.html");
+const CSS_VERSION = cssVersionMatch[1];
+
 function escapeHtml(s) {
   return String(s)
     .replace(/&/g, "&amp;")
@@ -196,12 +204,13 @@ function head(title, description, canonical, opts = {}) {
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeAttr(description)}" />
   <link rel="canonical" href="${canonical}" />
-  <link rel="shortcut icon" type="image/x-icon" href="https://tpaulshippy.com/favicon.ico" />
+  <link rel="icon" type="image/x-icon" href="https://tpaulshippy.com/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" href="https://tpaulshippy.com/apple-touch-icon.png" />
   <link rel="alternate" type="application/rss+xml" title="Paul's Blog" href="/feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link href="https://tpaulshippy.com/style.css?v=7" type="text/css" rel="stylesheet" />
+  <link href="https://tpaulshippy.com/style.css?v=${CSS_VERSION}" type="text/css" rel="stylesheet" />
   <style>
     /* Article typography: the site reset zeroes all margins, so prose
        needs its own vertical rhythm. */
