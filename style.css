@@ -109,6 +109,7 @@ body {
   border: 1px solid transparent; border-radius: 9999px;
   padding: 0.125rem 0.625rem; font-size: 0.75rem; font-weight: 600; line-height: 1.25rem;
   background: hsl(var(--primary)); color: hsl(var(--primary-foreground));
+  text-decoration: none;
 }
 .badge-secondary { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); }
 .badge-outline { background: transparent; border-color: hsl(var(--border)); color: hsl(var(--foreground)); font-weight: 500; }
@@ -121,9 +122,9 @@ body {
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .hero-badges a.badge-outline:hover,
-.hero-badges a.badge-outline:focus-visible { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+.hero-badges a.badge-outline:focus-visible { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); text-decoration: none; }
 .hero-badges a.badge-secondary:hover,
-.hero-badges a.badge-secondary:focus-visible { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+.hero-badges a.badge-secondary:focus-visible { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); text-decoration: none; }
 .hero-badges a.badge:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
 
 /* ---------- shadcn: avatar ---------- */
