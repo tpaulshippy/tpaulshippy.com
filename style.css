@@ -260,9 +260,14 @@ svg.lucide { height: 1rem; width: 1rem; flex-shrink: 0; }
 /* ---------- verse ---------- */
 .verse-section { padding-top: 1.5rem; padding-bottom: 1.5rem; }
 .verse-flex { display: flex; align-items: flex-start; gap: 1rem; }
-.verse-main { flex: 1; min-width: 0; }
-.verse-quote { font-size: 1.25rem; font-weight: 500; line-height: 2rem; letter-spacing: -0.01em; text-wrap: balance; }
-@media (min-width: 640px) { .verse-quote { font-size: 1.5rem; line-height: 2.25rem; } }
+.verse-main { flex: 1; min-width: 0; container-type: inline-size; }
+.verse-quote { font-size: 1.25rem; font-weight: 500; line-height: 2rem; letter-spacing: -0.01em; text-wrap: pretty; }
+@media (min-width: 640px) { .verse-quote { font-size: 1.125rem; line-height: 1.75rem; letter-spacing: -0.02em; } }
+/* Single line on desktop: at 18px the quote measures ~978px wide (Inter 500,
+   -0.02em) vs ~1,002px available at the capped 72rem container. The fluid
+   cqw size tracks the actual card width (~4% headroom) so it fits at every
+   width where nowrap engages; the plain 1.0625rem line is the pre-cqw fallback. */
+@media (min-width: 1050px) { .verse-quote { white-space: nowrap; font-size: 1.0625rem; font-size: clamp(1rem, 1.76cqw, 1.125rem); } }
 .verse-cite { font-size: 0.875rem; color: hsl(var(--muted-foreground)); }
 .verse-cite cite { font-style: normal; }
 
